@@ -1,4 +1,4 @@
-from data_manager import save_schedules
+from University_Course_Registration_System.code.data_manager import save_schedules
 from datetime import datetime
 
 class Schedule:
