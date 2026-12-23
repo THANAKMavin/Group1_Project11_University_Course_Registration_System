@@ -37,7 +37,7 @@ class Course:
         print("Credits:", self.credits)
         print("Prerequisite:", self.prerequisite_course_id)
         print("Description:", self.description)
-
+        print()
 
 def get_next_course_id(courses):
 
@@ -71,7 +71,7 @@ def course_menu(courses):
             choice = int(input("Enter your choice (1-4 or 0 for back to menu): "))
 
         except ValueError:
-            print("Invalid input. Please enter a number.")
+            print("Invalid input. Please enter a number.\n")
             continue
 
         if choice == 1:
@@ -82,13 +82,11 @@ def course_menu(courses):
             course_name = input("Enter course name: ").strip()
             department = input("Enter department: ").strip()
             credits = input("Enter credits: ").strip()
-            prerequisite = input(
-                "Enter prerequisite course ID (or press Enter for more):"
-            ).strip().upper()
+            prerequisite = input("Enter prerequisite course ID (or press Enter for more):").strip().upper()
             description = input("Enter description: ").strip()
 
             if not course_name  or not department or not description:
-                print("Please fill in all required fields.")
+                print("Please fill in all required fields.\n")
                 continue
 
             try:
@@ -199,9 +197,7 @@ def course_menu(courses):
                     course_name = input("New course name: ").strip()
                     department = input("New department: ").strip()
                     credits = input("New credits: ").strip()
-                    prerequisite = input(
-                        "New prerequisite (Enter to keep, NONE to remove): "
-                    ).strip().upper()
+                    prerequisite = input("New prerequisite (Enter to keep, NONE to remove): ").strip().upper()
                     description = input("New description: ").strip()
 
                     if credits:
@@ -209,24 +205,24 @@ def course_menu(courses):
                             credits = int(credits)
 
                             if credits <= 0:
-                                print("Credits must be greater than zero.")
+                                print("Credits must be greater than zero.\n")
                                 break
 
                         except ValueError:
-                            print("Credits must be a whole number.")
+                            print("Credits must be a whole number.\n")
                             break
 
                     if prerequisite and prerequisite != "NONE":
 
                         if prerequisite == course_id:
-                            print("A course cannot be its own prerequisite.")
+                            print("A course cannot be its own prerequisite.\n")
                             break
 
                         if not any(
                             item.course_id == prerequisite 
                             for item in courses
                         ):
-                            print("Prequisite course does not exist.")
+                            print("Prequisite course does not exist.\n")
                             break
 
                     if course_name:

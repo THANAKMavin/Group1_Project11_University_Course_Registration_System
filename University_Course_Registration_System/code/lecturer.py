@@ -1,6 +1,6 @@
 """                 Tha Sivmey                  """
-from University_Course_Registration_System.code.person import Person
-from University_Course_Registration_System.code.data_manager import save_lecturers
+from person import Person
+from data_manager import save_lecturers
 
 
 class Lecturer(Person):
