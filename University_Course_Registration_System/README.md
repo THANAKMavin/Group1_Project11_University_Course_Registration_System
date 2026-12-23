@@ -64,7 +64,7 @@ Open the terminal in the project folder and run:
 
 After running the program, the main menu will appear.
 
-Choose a number from 1 to 8:
+Choose a number from 1 to 7 and 0 for exit the program:
 
     1. Student Management
     2. Course Management
@@ -73,7 +73,7 @@ Choose a number from 1 to 8:
     5. Check Course Prerequisites
     6. Display Student Schedule
     7. Schedule Management
-    8. Exit
+    0. Exit
 
 Follow the instructions displayed in the terminal.
 
