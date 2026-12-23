@@ -1,3 +1,4 @@
+"""                 Vandy Samary                 """
 class University:
 
     def __init__(self, students, courses, lecturers, registrations, schedules): 

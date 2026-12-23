@@ -1,3 +1,4 @@
+"""                 Thanak Mavin                    """
 class Prerequisite:
 
     @staticmethod

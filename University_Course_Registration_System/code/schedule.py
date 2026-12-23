@@ -1,3 +1,4 @@
+"""                 That Sokmengly                  """
 from University_Course_Registration_System.code.data_manager import save_schedules
 from datetime import datetime
 
@@ -41,19 +42,29 @@ class Schedule:
 
         for registration in registrations:
             if (registration.student_id == student_id
-                and registration.status == "Registered"):
+                    and registration.status == "Registered"):
+
+                found = True
+                has_schedule = False
 
                 for schedule in schedules:
                     if (schedule.course_id == registration.course_id
-                        and schedule.semester == registration.semester
-                        and schedule.academic_year == registration.academic_year):
+                            and schedule.semester == registration.semester
+                            and schedule.academic_year == registration.academic_year):
 
                         schedule.display_info()
                         print("----------------")
-                        found = True
+                        has_schedule = True
+
+                if not has_schedule:
+                    print("Course ID:", registration.course_id)
+                    print("Semester:", registration.semester)
+                    print("Academic Year:", registration.academic_year)
+                    print("Class time: Not scheduled yet")
+                    print("----------------")
 
         if not found:
-            print("No registerd courses found.")
+            print("No registered courses found.")
 
 def get_next_schedule_id(schedules):
 

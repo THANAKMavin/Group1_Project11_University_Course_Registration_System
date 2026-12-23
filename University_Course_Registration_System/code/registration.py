@@ -1,3 +1,5 @@
+"""                 Vandy Samary                    """
+
 from University_Course_Registration_System.code.data_manager import save_registrations
 from datetime import datetime
 
@@ -66,114 +68,114 @@ def registration_menu(students, courses, registrations):
         print("\n========== REGISTRATION MANAGEMENT ==========")
         print("1. Register Course")
         print("2. Drop Course")
-        print("3. Back to Main Menu")
+        print("0. Back to Main Menu")
         print("=============================================")
 
         try:
-            choice = int(input("Enter your choice (1-3): "))
+            choice = int(input("Enter your choice (1-2 or 0 for back to menu): "))
 
         except ValueError:
             print("Invalid input. Please enter a number.")
             continue
 
         if choice == 1:
+            
+            while True:
+                student_id = input("Enter Student ID: ").strip().upper()
+                
+                student_found = any(
+                    student.student_id == student_id 
+                    for student in students
+                )
+                
+                if not student_found:
+                    print("Student not found.")
+                    break
+                
+                course_id = input("Enter Course ID: ").strip().upper()
 
-            student_id = input("Enter Student ID: ").strip().upper()
-            course_id = input("Enter Course ID: ").strip().upper()
+                course_found = any(
+                    course.course_id == course_id
+                    for course in courses
+                )
 
-            student_found = any(
-                student.student_id == student_id 
-                for student in students
-            )
-
-            if not student_found:
-                print("Student not found.")
-                continue
-
-            course_found = any(
-                course.course_id == course_id
-                for course in courses
-            )
-
-            if not course_found:
-                print("Course not found.")
-                continue
-
-            semester = input("Enter semester (Semester 1/2): ").strip()
-
-            if semester not in ["Semester 1", "Semester 2"]:
-                print("Invalid semester.")
-                continue
-
-            academic_year = input("Enter academic year (e.g. 2026-2027): ").strip()
-
-            try:
-                start_year, end_year = academic_year.split("-")
-
-                if (len(start_year) != 4 or len(end_year) != 4
-                    or not start_year.isdigit()
-                    or not end_year.isdigit()
-                    or int(end_year) != int(start_year) + 1):
-
-                    print("Invalid academic year.")
+                if not course_found:
+                    print("Course not found.")
                     continue
 
-            except ValueError:
-                print("Invalid academic year. Example: 2026-2027")
-                continue
+                semester = input("Enter semester (Semester 1/2): ").strip()
 
-            if not academic_year:
-                print("Academic year id required.")
-                continue
+                if semester not in ["Semester 1", "Semester 2"]:
+                    print("Invalid semester.")
+                    continue
 
-            registration_date = input("Enter registration date (YYYY-MM-DD): ").strip()
+                academic_year = input("Enter academic year (e.g. 2026-2027): ").strip()
 
-            try:
-                datetime.strptime(registration_date, "%Y-%m-%d")
-            except ValueError:
-                print("Invalid date. Use YYYY-MM-DD")
-                continue
+                try:
+                    start_year, end_year = academic_year.split("-")
 
-            # Check duplicate registration
-            already_registered = False
+                    if (len(start_year) != 4 or len(end_year) != 4
+                        or not start_year.isdigit()
+                        or not end_year.isdigit()
+                        or int(end_year) != int(start_year) + 1):
 
-            for registration in registrations:
+                        print("Invalid academic year.")
+                        continue
 
-                if (registration.student_id == student_id
-                    and registration.course_id == course_id
-                    and registration.semester == semester
-                    and registration.academic_year == academic_year
-                    and registration.status == "Registered"):
+                except ValueError:
+                    print("Invalid academic year. Example: 2026-2027")
+                    continue
 
-                    already_registered = True
-                    break
+                if not academic_year:
+                    print("Academic year id required.")
+                    continue
 
-            if already_registered:
-                print("This course is already registered.")
-                continue
+                registration_date = input("Enter registration date (YYYY-MM-DD): ").strip()
 
-            registration_id = get_next_registration_id(registrations)
+                try:
+                    datetime.strptime(registration_date, "%Y-%m-%d")
+                except ValueError:
+                    print("Invalid date. Use YYYY-MM-DD")
+                    continue
 
-            registration = Registration(
-                registration_id,
-                student_id,
-                course_id,
-                semester,
-                academic_year,
-                registration_date,
-                "",
-                ""
-            )
+                # Check duplicate registration
+                already_registered = False
 
-            registration.register_course()
+                for registration in registrations:
 
-            registrations.append(registration)
-            save_registrations(registrations)
+                    if (registration.student_id == student_id
+                        and registration.course_id == course_id
+                        and registration.semester == semester
+                        and registration.academic_year == academic_year
+                        and registration.status == "Registered"):
 
+                        already_registered = True
+                        break
 
-            print("Registration ID:", registration_id)
-            print("Course registered successfully!")
+                if already_registered:
+                    print("This course is already registered.")
+                    
 
+                registration_id = get_next_registration_id(registrations)
+
+                registration = Registration(
+                    registration_id,
+                    student_id,
+                    course_id,
+                    semester,
+                    academic_year,
+                    registration_date,
+                    "",
+                    ""
+                )
+
+                registration.register_course()
+
+                registrations.append(registration)
+                save_registrations(registrations)
+
+                return ("\nCourse registered successfully!")
+                
         elif choice == 2:
 
             registration_id = input("Enter Registration ID: ").strip().upper()
@@ -198,8 +200,8 @@ def registration_menu(students, courses, registrations):
             if not found:
                 print("Registration not found.")
 
-        elif choice == 3:
+        elif choice == 0:
             break
 
         else:
-            print("Invalid choice. Please enter from 1 to 3.")
+            print("Invalid choice. Please enter from 1 to 2 or 0 for back to menu.")

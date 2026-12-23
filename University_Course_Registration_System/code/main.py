@@ -1,8 +1,9 @@
+"""                 Vandy Samary                    """
 import sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
-from University_Course_Registration_System.code.data_manager import(
+from data_manager import(
     load_students,
     load_lecturers,
     load_courses,
@@ -10,13 +11,13 @@ from University_Course_Registration_System.code.data_manager import(
     load_schedules
 )
 
-from University_Course_Registration_System.code.university import University
-from University_Course_Registration_System.code.student import student_menu
-from University_Course_Registration_System.code.course import course_menu
-from University_Course_Registration_System.code.lecturer import lecturer_menu
-from University_Course_Registration_System.code.registration import registration_menu
-from University_Course_Registration_System.code.prerequisite import Prerequisite
-from University_Course_Registration_System.code.schedule import Schedule, schedule_menu
+from university import University
+from student import student_menu
+from course import course_menu
+from lecturer import lecturer_menu
+from registration import registration_menu
+from prerequisite import Prerequisite
+from schedule import Schedule, schedule_menu
 
 def main_menu():
     
