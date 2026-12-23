@@ -8,7 +8,7 @@ DATA_DIR = Path(__file__).resolve().parent.parent / "data"
 # ========== Student ==========
 def load_students():
 
-    from University_Course_Registration_System.code.student import Student
+    from student import Student
 
     students = []
 
@@ -114,12 +114,10 @@ def save_lecturers(lecturers):
         if file is not None:
             file.close()
 
-   
-
 # ========== Course ==========
 def load_courses():
 
-    from University_Course_Registration_System.code.course import Course
+    from course import Course
 
     courses = []
 
@@ -138,7 +136,6 @@ def load_courses():
             courses.append(course)
 
     return courses
-
 
 def save_courses(courses):
 
@@ -181,12 +178,10 @@ def save_courses(courses):
         if file is not None:
             file.close()
 
-
-
 # ========== Registration ==========
 def load_registrations():
 
-    from University_Course_Registration_System.code.registration import Registration
+    from registration import Registration
 
     registrations = []
 
@@ -207,8 +202,6 @@ def load_registrations():
             registrations.append(registration)
 
     return registrations
-
-
 
 def save_registrations(registrations):
 
@@ -255,13 +248,10 @@ def save_registrations(registrations):
         if file is not None:
             file.close()
 
-
-
-
 # ========== Schedule ==========
 def load_schedules():
 
-    from University_Course_Registration_System.code.schedule import Schedule
+    from schedule import Schedule
 
     schedules = []
 
@@ -284,8 +274,6 @@ def load_schedules():
             schedules.append(schedule)
 
     return schedules
-
-
 
 def save_schedules(schedules):
 

@@ -31,5 +31,3 @@ class Prerequisite:
                     return True, "Prerequisite completed successfully."
 
         return False, "You must pass the prerequisite course first."
-
-    

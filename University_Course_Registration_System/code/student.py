@@ -1,6 +1,6 @@
 """                 Tha Sivmey                  """
-from University_Course_Registration_System.code.person import Person
-from University_Course_Registration_System.code.data_manager import save_students
+from person import Person
+from data_manager import save_students
 
 
 class Student(Person):
@@ -16,11 +16,11 @@ class Student(Person):
         return self.__student_id
 
     def display_info(self):
-        print("Student ID:", self.__student_id)
+        print("\nStudent ID:", self.__student_id)
         print("Name:", self.name)
         print("Major:", self.major)
         print("Email:", self.email)
-
+        print()
 
 def get_next_student_id(students):
 
