@@ -2,6 +2,8 @@
 from data_manager import save_schedules
 from datetime import datetime
 
+DAYS = ["Mon", "Tue", "Wen", "Thu", "Fri", "Sat", "Sun"]
+
 class Schedule:
 
     def __init__(self, schedule_id, course_id, section, day, start_time, 
@@ -35,8 +37,15 @@ class Schedule:
 
     @staticmethod
     def display_student_schedule(student_id, registrations, schedules):
+        row = "{:<8}{:<8}{:<5}{:<11}{:<15}{:<7}{:<10}{:<12}{:<11}"
+        header = row.format("ID", "Course", "Sec", "Day", "Time",
+                            "Room", "Lecturer", "Semester", "Year")
+        line = "-" * len(header)
+
         print("\nStudent Schedule")
-        print("================")
+        print(line)
+        print(header)
+        print(line)
 
         found = False
 
@@ -47,24 +56,92 @@ class Schedule:
                 found = True
                 has_schedule = False
 
-                for schedule in schedules:
-                    if (schedule.course_id == registration.course_id
-                            and schedule.semester == registration.semester
-                            and schedule.academic_year == registration.academic_year):
+                for s in schedules:
+                    if (s.course_id == registration.course_id
+                            and s.semester == registration.semester
+                            and s.academic_year == registration.academic_year):
 
-                        schedule.display_info()
-                        print("----------------")
+                        print(row.format(
+                            s.schedule_id, s.course_id, s.section, s.day,
+                            f"{s.start_time}-{s.end_time}", s.room,
+                            s.lecturer_id, s.semester, s.academic_year))
                         has_schedule = True
 
                 if not has_schedule:
-                    print("Course ID:", registration.course_id)
-                    print("Semester:", registration.semester)
-                    print("Academic Year:", registration.academic_year)
-                    print("Class time: Not scheduled yet")
-                    print("----------------")
+                    print(row.format(
+                        "-", registration.course_id, "-", "-", "Not scheduled",
+                        "-", "-", registration.semester,
+                        registration.academic_year))
 
         if not found:
             print("No registered courses found.")
+
+        print(line)
+
+    @staticmethod
+    def find_conflict(new, schedules):
+        """Return an error message, or None if there is no conflict."""
+        new_start = datetime.strptime(new.start_time, "%H:%M")
+        new_end = datetime.strptime(new.end_time, "%H:%M")
+
+        for s in schedules:
+            # Skip itself (needed when updating)
+            if s.schedule_id == new.schedule_id:
+                continue
+
+            # Different terms can never clash
+            if (s.semester != new.semester
+                    or s.academic_year != new.academic_year):
+                continue
+
+            if (s.course_id == new.course_id
+                    and s.section.upper() == new.section.upper()):
+                return f"This course section already has a schedule ({s.schedule_id})."
+
+            if s.day.lower() != new.day.lower():
+                continue
+
+            start = datetime.strptime(s.start_time, "%H:%M")
+            end = datetime.strptime(s.end_time, "%H:%M")
+
+            if new_start < end and start < new_end:
+                if s.lecturer_id == new.lecturer_id:
+                    return f"Lecturer is busy at this time ({s.schedule_id})."
+                if s.room.upper() == new.room.upper():
+                    return f"Room is taken at this time ({s.schedule_id})."
+
+        return None
+
+def check_input(start_time, end_time, day, semester, academic_year):
+    """Return an error message, or None if the input is valid."""
+    try:
+        start = datetime.strptime(start_time, "%H:%M")
+        end = datetime.strptime(end_time, "%H:%M")
+    except ValueError:
+        return "Invalid time format. Please use HH:MM."
+
+    if end <= start:
+        return "End time must be after start time."
+
+    if day not in DAYS:
+        return "Invalid day. Example: Monday."
+
+    if semester not in ["Semester 1", "Semester 2"]:
+        return "Invalid semester."
+
+    try:
+        start_year, end_year = map(int, academic_year.split("-"))
+    except ValueError:
+        return "Invalid academic year format. Example: 2027-2028."
+
+    if end_year != start_year + 1:
+        return "Invalid academic year. Example: 2027-2028."
+
+    return None
+
+
+def lecturer_exists(lecturer_id, lecturers):
+    return any(l.lecturer_id == lecturer_id for l in lecturers)
 
 def get_next_schedule_id(schedules):
 
