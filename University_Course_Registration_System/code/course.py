@@ -1,5 +1,5 @@
 """                 That Sokmengly                  """
-from University_Course_Registration_System.code.data_manager import save_courses
+from data_manager import save_courses
 
 class Course:
     
@@ -66,7 +66,6 @@ def course_menu(courses):
         print("0. Back to Main Menu")
         print("========================================")
 
-
         try:
             choice = int(input("Enter your choice (1-4 or 0 for back to menu): "))
 
@@ -93,7 +92,7 @@ def course_menu(courses):
                 credits = int(credits)
 
                 if credits <= 0:
-                    print("Credits must be greater than zero.")
+                    print("Credits must be greater than zero.\n")
                     continue
 
             except ValueError:
@@ -192,7 +191,7 @@ def course_menu(courses):
 
                     found = True
 
-                    print("Press Enter to keep the current information.")
+                    print("Press Enter to keep the current information.\n")
 
                     course_name = input("New course name: ").strip()
                     department = input("New department: ").strip()
