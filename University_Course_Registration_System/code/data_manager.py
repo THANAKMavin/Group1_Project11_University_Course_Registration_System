@@ -4,7 +4,6 @@ from pathlib import Path
 
 DATA_DIR = Path(__file__).resolve().parent.parent / "data"
 
-
 # ========== Student ==========
 def load_students():
 
@@ -57,13 +56,11 @@ def save_students(students):
     finally:
         if file is not None:
             file.close()
-
-
-
+            
 # ========== Lecturer ==========
 def load_lecturers():
 
-    from University_Course_Registration_System.code.lecturer import Lecturer
+    from lecturer import Lecturer
 
     lecturers = []
 
@@ -80,7 +77,6 @@ def load_lecturers():
             lecturers.append(lecturer)
 
     return lecturers
-
 
 def save_lecturers(lecturers):
 

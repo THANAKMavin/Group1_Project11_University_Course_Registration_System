@@ -16,11 +16,12 @@ class Student(Person):
         return self.__student_id
 
     def display_info(self):
-        print("\nStudent ID:", self.__student_id)
+        print("\n---------------------------------")
+        print("Student ID:", self.__student_id)
         print("Name:", self.name)
         print("Major:", self.major)
         print("Email:", self.email)
-        print()
+        print("---------------------------------\n")
 
 def get_next_student_id(students):
 

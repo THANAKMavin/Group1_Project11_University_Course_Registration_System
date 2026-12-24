@@ -31,13 +31,14 @@ class Course:
         self.schedules.append(schedule)
 
     def display_info(self):
+        print("\n------------------------------------------------------")
         print("Course ID:", self.__course_id)
         print("Course Name:", self.course_name)
         print("Department:", self.department)
         print("Credits:", self.credits)
         print("Prerequisite:", self.prerequisite_course_id)
         print("Description:", self.description)
-        print()
+        print("------------------------------------------------------\n")
 
 def get_next_course_id(courses):
 

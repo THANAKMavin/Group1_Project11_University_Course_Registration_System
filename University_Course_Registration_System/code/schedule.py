@@ -25,6 +25,7 @@ class Schedule:
         return self.__schedule_id
 
     def display_info(self):
+        print("------------------------------")
         print("Schedule ID:", self.__schedule_id)
         print("Course ID:", self.course_id)
         print("Section:", self.section)
@@ -34,6 +35,7 @@ class Schedule:
         print("Lecturer ID", self.lecturer_id)
         print("Semester:", self.semester)
         print("Academic Year:", self.academic_year)
+        print("------------------------------")
 
     @staticmethod
     def display_student_schedule(student_id, registrations, schedules):

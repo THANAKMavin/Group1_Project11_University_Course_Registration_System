@@ -13,21 +13,34 @@ class Prerequisite:
 
         if selected_course is None:
             return False, "Course not found."
-
-        prerequisite_id = selected_course.prerequisite_course_id
-
-        if not prerequisite_id or prerequisite_id.strip() == "":
-            return True, "No prerequisite required."
-
+        
+        passed = {}
+        
         for registration in registrations:
-
-            if(registration.student_id == student_id
-               and registration.course_id == prerequisite_id
-               and registration.status.lower() == "completed"):
-
+            if (registration.student_id == student_id
+                    and registration.status.strip().lower() == "completed"):
+                
                 grade = registration.grade.strip().upper()
-
+                
                 if grade in ["A", "B", "C", "D"]:
-                    return True, "Prerequisite completed successfully."
+                    passed[registration.course_id] = grade
+                
+        if course_id in passed:
+            return False, f"Already completed with grade {passed[course_id]}."
 
-        return False, "You must pass the prerequisite course first."
+        # Block a course the student is already registered for
+        for registration in registrations:
+            if (registration.student_id == student_id
+                    and registration.course_id == course_id
+                    and registration.status.strip().lower() == "registered"):
+                return False, "Already registered for this course."
+        
+        prerequisite_id = (selected_course.prerequisite_course_id or "").strip()
+
+        if not prerequisite_id:
+            return True, "No prerequisite required.\n"
+
+        if prerequisite_id in passed:
+            return True, "Prerequisite completed successfully.\n"
+
+        return False, f"You must pass {prerequisite_id} first.\n"

@@ -77,12 +77,36 @@ def main_menu():
 
                 student_id = input("Enter Student ID: ").strip().upper()
                 course_id = input("Enter Course ID: ").strip().upper()
+                
+                student = next((s for s in students if s.student_id == student_id), None)
+                course = next((c for c in courses if c.course_id == course_id), None)
+                
+                if student is None:
+                    print(f"\nStudent {student_id} not found.\n")
 
-                result, message = Prerequisite.check_prerequisite(
-                    student_id, course_id, courses, registrations
-                )
+                elif course is None:
+                    print(f"\nCourse {course_id} not found.\n")
+                    
+                else:
+                    result, message = Prerequisite.check_prerequisite(
+                        student_id, course_id, courses, registrations
+                    )
 
-                print(message)
+                    required = (course.prerequisite_course_id or "").strip() or "None"
+
+                    print("\n---------- PREREQUISITE CHECK ----------")
+                    print(f"Student       : {student_id} {getattr(student, 'name', '')}")
+                    print(f"Course        : {course_id} {getattr(course, 'course_name', '')}")
+                    print(f"Prerequisite  : {required}")
+                    
+                    status = "ALLOWED" if result else "NOT ALLOWED"
+
+                    if message == "Already registered for this course.":
+                        status += " (Already in this course)"
+
+                    print(f"Result        : {status}")
+                    print(f"Reason        : {message}")
+                    print("----------------------------------------")
 
             elif choice == 6:
 

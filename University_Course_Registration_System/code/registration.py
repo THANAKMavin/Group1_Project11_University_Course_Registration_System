@@ -2,6 +2,7 @@
 
 from data_manager import save_registrations
 from datetime import datetime
+from prerequisite import Prerequisite
 
 class Registration:
 
@@ -81,6 +82,7 @@ def registration_menu(students, courses, registrations):
         if choice == 1:
             
             while True:
+                
                 student_id = input("Enter Student ID: ").strip().upper()
 
                 student_found = any(
@@ -90,7 +92,7 @@ def registration_menu(students, courses, registrations):
 
                 if not student_found:
                     print("Student not found.")
-                    continue
+                    break
 
                 course_id = input("Enter Course ID: ").strip().upper()
 
@@ -101,19 +103,29 @@ def registration_menu(students, courses, registrations):
 
                 if not course_found:
                     print("Course not found.")
-                    continue
+                    break
+                
+                result, message = Prerequisite.check_prerequisite(
+                    student_id, course_id, courses, registrations
+                )
 
-                semester = input("Enter semester (Semester 1/2): ").strip()
+                if not result:
+                    print(message)
+                    break
+                
+                semester = int(input("Enter semester (1 or 2): "))
 
-                if semester not in ["Semester 1", "Semester 2"]:
+                semesters = [1, 2]
+                
+                if semester not in semesters:
                     print("Invalid semester.")
-                    continue
+                    break
 
                 academic_year = input("Enter academic year (e.g. 2026-2027): ").strip()
 
                 if not academic_year:
                     print("Academic year is required.")
-                    continue
+                    break
 
                 try:
                     start_year, end_year = academic_year.split("-")
@@ -123,19 +135,16 @@ def registration_menu(students, courses, registrations):
                             or not end_year.isdigit()
                             or int(end_year) != int(start_year) + 1):
                         print("Invalid academic year.")
-                        continue
+                        break
 
                 except ValueError:
                     print("Invalid academic year. Example: 2026-2027")
-                    continue
+                    break
 
-                registration_date = input("Enter registration date (YYYY-MM-DD): ").strip()
-
-                try:
-                    datetime.strptime(registration_date, "%Y-%m-%d")
-                except ValueError:
-                    print("Invalid date. Use YYYY-MM-DD")
-                    continue
+                registration_date = datetime.today().strftime("%Y-%m-%d")
+                print(f"Registration date: {registration_date}")
+                
+                semester = "Semester " + str(semester).replace("Semester", "").strip()
 
                 # Check duplicate registration
                 already_registered = any(
@@ -163,7 +172,7 @@ def registration_menu(students, courses, registrations):
                     "",
                     ""
                 )
-
+                
                 registration.register_course()
 
                 registrations.append(registration)

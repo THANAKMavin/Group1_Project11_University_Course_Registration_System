@@ -16,10 +16,12 @@ class Lecturer(Person):
         return self.__lecturer_id
 
     def display_info(self):
+        print("\n-------------------------------------------")
         print("Lecturer ID:", self.__lecturer_id)
         print("Lecturer Name:", self.name)
         print("Department:", self.department)
         print("Email:", self.email)
+        print("-------------------------------------------\n")
 
 
 def get_next_lecturer_id(lecturers):
